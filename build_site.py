@@ -15,9 +15,6 @@ GITHUB = "https://github.com/MuradEyvazovv"
 ORDER = [
     "multi-agent-rl-degraded-comms",
     "boston-311-on-time-prediction",
-    "bank-churn-profit-model",
-    "bluebikes-demand-forecast",
-    "tiny-vision-edge-models",
 ]
 
 
