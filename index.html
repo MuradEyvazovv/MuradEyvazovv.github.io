@@ -1,188 +1,497 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murad Eyvazov · ML &amp; Software Engineer</title>
-<meta name="description" content="Murad Eyvazov: Computer Engineering senior at UMass Boston building machine learning and software projects, from multi-agent robots to Boston city data.">
+<title>Murad Eyvazov | Portfolio</title>
+<meta name="description" content="Murad Eyvazov, Computer Engineering student at UMass Boston. Robotics, embedded firmware and machine learning projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #fbfbf9; --surface: #ffffff; --text: #1b1d21; --muted: #5b616b;
-    --line: #e4e4de; --accent: #1f5fbf; --accent-soft: #e8effa; --tag: #f1f1ec;
-    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111316; --surface: #181b1f; --text: #e8e9eb; --muted: #9aa1ab;
-      --line: #2a2e34; --accent: #7fb0ff; --accent-soft: #1c2a40; --tag: #22262c;
-      --shadow: none;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
-  nav .brand { font-weight: 650; color: var(--text); }
-  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
-  nav ul a { color: var(--muted); }
-  header.hero { padding: 72px 0 48px; }
-  .hero h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
-  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 24px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line);
-         background: var(--surface); color: var(--text); font-size: 15px; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn:hover { text-decoration: none; border-color: var(--accent); }
-  section { padding: 40px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 24px; margin: 0 0 8px; letter-spacing: -0.01em; }
-  .section-intro { color: var(--muted); margin: 0 0 28px; max-width: 700px; }
-  .projects { display: grid; gap: 22px; }
-  .project { display: grid; grid-template-columns: 1fr; gap: 0; background: var(--surface);
-             border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
-  .project .shot { display: block; background: #fff; border-bottom: 1px solid var(--line); }
-  .project img { width: 100%; height: auto; max-height: 380px; object-fit: contain; display: block; padding: 12px; }
-  .project .body { padding: 20px 22px; }
-  .project h3 { margin: 0 0 6px; font-size: 19px; }
-  .project h3 a { color: var(--text); }
-  .summary { margin: 0 0 10px; color: var(--muted); }
-  .headline { margin: 0 0 12px; padding: 10px 12px; background: var(--accent-soft); border-radius: 8px; font-size: 15px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 12px; padding: 0; }
-  .tags li { font-size: 12.5px; padding: 2px 9px; border-radius: 999px; background: var(--tag); color: var(--muted); }
-  .more { font-size: 15px; font-weight: 550; }
-  .timeline { display: grid; gap: 18px; }
-  .item { display: grid; grid-template-columns: 170px 1fr; gap: 16px; }
-  .item .when { color: var(--muted); font-size: 14.5px; padding-top: 2px; }
-  .item h3 { margin: 0; font-size: 17px; }
-  .item p { margin: 4px 0 0; color: var(--muted); }
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .skills div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .skills h3 { margin: 0 0 6px; font-size: 15px; }
-  .skills p { margin: 0; color: var(--muted); font-size: 15px; }
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
-  @media (max-width: 760px) {
-    nav ul { display: none; }
-    .item { grid-template-columns: 1fr; gap: 2px; }
-    header.hero { padding: 48px 0 32px; }
-  }
+:root{
+  --bg:#f3f1ec; --panel:#ebe8e1; --ink:#1d2a29; --muted:#5d6866; --line:#1d2a29;
+  --soft:#d9d5cc; --accent:#2f5d55; --white:#fbfaf7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:Jost,sans-serif;font-weight:400;line-height:1.15;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:Jost;font-size:17px;text-decoration:none;letter-spacing:.01em}
+nav{display:flex;gap:10px}
+.btn{display:inline-block;border:1px solid var(--line);padding:7px 20px;font-size:13px;text-decoration:none;letter-spacing:.03em;background:transparent;color:var(--ink);cursor:pointer;font-family:Inter;transition:background .2s,color .2s}
+.btn:hover,.btn.solid{background:var(--ink);color:var(--white)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1px 1fr;gap:56px;align-items:center;padding:72px 0 88px}
+.hero .divider{background:var(--line);height:100%;min-height:420px;opacity:.6}
+.portrait{aspect-ratio:4/5;max-width:400px;width:100%;margin-left:auto;background:linear-gradient(160deg,#2f5d55,#1d2a29);display:flex;align-items:center;justify-content:center;color:#e9e6de;font-family:Jost;font-weight:300;font-size:88px;letter-spacing:.04em;position:relative;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait small{position:absolute;bottom:14px;font-family:Inter;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.hero h1{font-size:clamp(42px,5.4vw,64px);font-weight:300;margin-bottom:26px}
+.hero p{color:var(--muted);font-size:17px;max-width:430px;margin-bottom:34px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* sections */
+section{padding:96px 0}
+.section-title{font-size:clamp(34px,4vw,48px);text-align:center;margin-bottom:14px}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:48px}
+.alt{background:var(--panel)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.05fr 1fr;background:var(--panel)}
+.about .text{padding:72px 64px}
+.about h2{font-size:clamp(38px,4.4vw,54px);margin-bottom:8px}
+.about h3{font-size:24px;margin-bottom:28px}
+.about p{margin-bottom:20px;max-width:470px}
+.about figure{position:relative;min-height:440px}
+.about figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about figcaption{position:absolute;left:16px;bottom:14px;background:rgba(251,250,247,.9);font-size:12px;padding:4px 10px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;padding-top:24px;border-top:1px solid var(--soft)}
+.facts div{font-size:13px;color:var(--muted)}
+.facts b{display:block;font-family:Jost;font-weight:400;font-size:26px;color:var(--ink)}
+
+/* projects */
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:44px}
+.tabs .btn[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--white);border:1px solid var(--soft);cursor:pointer;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(29,42,41,.12)}
+.card .thumb{aspect-ratio:4/3;overflow:hidden;background:#e4e0d8;width:100%}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.04)}
+.card .thumb.fit img{object-fit:contain;padding:14px;background:#fff}
+.thumb .stat{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Jost;text-align:center;padding:20px}
+.thumb .stat big{font-size:58px;line-height:1;font-weight:300}
+.thumb .stat span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:10px}
+.card .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:23px}
+.card p{font-size:14.5px;color:var(--muted)}
+.card .more{margin-top:auto;padding-top:10px;font-size:13px;font-weight:500}
+.card.hidden{display:none}
+.small-projects{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.small-projects a{display:block;border:1px solid var(--soft);padding:18px 20px;text-decoration:none;background:var(--white);transition:border-color .2s}
+.small-projects a:hover{border-color:var(--ink)}
+.small-projects b{font-family:Jost;font-weight:400;font-size:18px;display:block}
+.small-projects span{font-size:13.5px;color:var(--muted)}
+
+/* dialog */
+dialog{border:none;padding:0;max-width:860px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);margin:auto;max-height:90vh}
+dialog::backdrop{background:rgba(20,28,27,.6)}
+.dlg-img{background:#e4e0d8;max-height:420px;overflow:hidden}
+.dlg-img img{width:100%;max-height:420px;object-fit:cover}
+.dlg-img.fit img{object-fit:contain;background:#fff;padding:16px}
+.dlg-body{padding:34px 40px 40px}
+.dlg-body h3{font-size:34px;margin:6px 0 16px}
+.dlg-body p{margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.tags span{font-size:12px;border:1px solid var(--soft);padding:3px 10px;background:var(--white)}
+.dlg-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.close{position:sticky;top:0;float:right;margin:12px 12px 0 0;width:38px;height:38px;border:1px solid var(--line);background:var(--bg);font-size:20px;cursor:pointer;z-index:2}
+.note{font-size:13px;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px}
+
+/* experience + education */
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.job{background:var(--white);border:1px solid var(--soft);padding:30px 32px}
+.job h3{font-size:24px}
+.job .org{font-weight:500;margin-top:4px}
+.job .when{font-size:13px;color:var(--muted);margin-bottom:14px}
+.job p{font-size:15px;color:var(--muted)}
+.edu{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.edu ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.edu li{font-size:12.5px;border:1px solid var(--soft);padding:3px 10px}
+
+/* outside */
+.outside{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.outside > div{border-top:1px solid var(--line);padding-top:20px}
+.outside h3{font-size:22px;margin-bottom:10px}
+.outside p{font-size:15px;color:var(--muted)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact h2{font-size:clamp(38px,4.4vw,54px);margin-bottom:18px}
+.contact p{color:var(--muted);margin-bottom:28px;max-width:420px}
+.contact .links{display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
+.contact .links a{text-decoration:none;border-bottom:1px solid var(--soft);padding-bottom:10px;display:flex;justify-content:space-between}
+.contact .links a:hover{border-color:var(--ink)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form label{font-size:13px;display:flex;flex-direction:column;gap:6px}
+form .full{grid-column:1/-1}
+input,textarea{font:inherit;padding:11px 12px;border:1px solid var(--soft);background:var(--white);color:var(--ink);border-radius:0}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+textarea{min-height:140px;resize:vertical}
+
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:36px;padding:40px 0 64px}
+  .hero .divider{display:none}
+  .portrait{margin:0 auto;max-width:320px;font-size:64px}
+  .about,.contact,.edu,.timeline{grid-template-columns:1fr}
+  .about .text{padding:48px 28px}
+  .about figure{min-height:320px}
+  .grid,.small-projects,.outside{grid-template-columns:1fr 1fr}
+  nav .btn:not(.solid){display:none}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .grid,.small-projects,.outside,form{grid-template-columns:1fr}
+  section{padding:68px 0}
+  .dlg-body{padding:26px 22px 30px}
+}
 </style>
 </head>
 <body>
 
-<nav>
+<header>
   <div class="wrap">
-    <a class="brand" href="#">Murad Eyvazov</a>
-    <ul>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <a class="brand" href="#top">Murad Eyvazov</a>
+    <nav>
+      <a class="btn" href="#top">Home</a>
+      <a class="btn" href="#projects">View Projects</a>
+      <a class="btn solid" href="#contact">Get In Touch</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<main class="wrap">
-  <header class="hero">
-    <h1>Murad Eyvazov</h1>
-    <p class="lead">I'm a Computer Engineering senior (CS minor) at UMass Boston, graduating in December 2026.
-      I work mostly in Python on machine learning and robotics. Below are two projects that grew out of earlier work:
-      my Senior Design robots and a Boston 311 data project.</p>
-    <div class="links">
-      <a class="btn primary" href="#projects">See projects</a>
-      <a class="btn" href="https://github.com/MuradEyvazovv">GitHub</a>
-      <a class="btn" href="https://linkedin.com/in/muradeyvazov">LinkedIn</a>
-      <a class="btn" href="mailto:murad.eyvazov001@umb.edu">Email</a>
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div class="portrait reveal" role="img" aria-label="Photo placeholder">ME<small>Photo coming soon</small></div>
+    <div class="divider"></div>
+    <div class="reveal">
+      <h1>Hi, I'm<br>Murad Eyvazov</h1>
+      <p>I'm a senior Computer Engineering student at UMass Boston, minoring in Computer Science. I like work where code has to deal with the physical world, like robots on a tile map or a handheld device with flaky Wi-Fi. Welcome to my portfolio of projects from the lab and from hackathons.</p>
+      <div class="actions">
+        <a class="btn" href="#projects">View Projects</a>
+        <a class="btn" href="#contact">Get In Touch</a>
+      </div>
     </div>
-  </header>
+  </div>
+</div>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <p class="section-intro">Each repo has the code, the data source, the results and what didn't work.</p>
-    <div class="projects">
-      <article class="project">
-        <a class="shot" href="https://github.com/MuradEyvazovv/multi-agent-rl-degraded-comms"><img src="assets/projects/multi-agent-rl-degraded-comms.png" alt="Multi-Agent RL Under Degraded Communications result chart" loading="lazy"></a>
-        <div class="body">
-          <h3><a href="https://github.com/MuradEyvazovv/multi-agent-rl-degraded-comms">Multi-Agent RL Under Degraded Communications</a></h3>
-          <p class="summary">A two-robot gridworld simulator based on my Senior Design project. It compares the original &quot;hold when the link is down&quot; rule with tabular Q-learning and DQN policies on held-out maps.</p>
-          <p class="headline">With the link down 90% of the time, the hold rule finished 17.6% of missions in open field. A DQN that remembers where its partner was last seen finished 98.6% (mean of 5 seeds).</p>
-          <ul class="tags"><li>reinforcement learning</li><li>multi-agent</li><li>DQN</li><li>Q-learning</li><li>PyTorch</li><li>robotics</li></ul>
-          <a class="more" href="https://github.com/MuradEyvazovv/multi-agent-rl-degraded-comms#readme">Code, results &amp; write-up &rarr;</a>
-        </div>
-      </article>
-      <article class="project">
-        <a class="shot" href="https://github.com/MuradEyvazovv/boston-311-on-time-prediction"><img src="assets/projects/boston-311-on-time-prediction.png" alt="Boston 311: Will This Request Miss Its Deadline? result chart" loading="lazy"></a>
-        <div class="body">
-          <h3><a href="https://github.com/MuradEyvazovv/boston-311-on-time-prediction">Boston 311: Will This Request Miss Its Deadline?</a></h3>
-          <p class="summary">Predicts, when a Boston 311 request is submitted, whether it will miss the City&#x27;s own SLA deadline. Trained on 2025, tested on January–June 2026.</p>
-          <p class="headline">Gradient boosting reached ROC-AUC 0.893 on 137,225 test requests, versus 0.867 for a per-type lookup table.</p>
-          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>classification</li><li>gradient boosting</li><li>logistic regression</li><li>time-based validation</li></ul>
-          <a class="more" href="https://github.com/MuradEyvazovv/boston-311-on-time-prediction#readme">Code, results &amp; write-up &rarr;</a>
-        </div>
-      </article>
+<div class="wrap">
+  <div class="about reveal" id="about">
+    <div class="text">
+      <h2>About Me</h2>
+      <h3>My Path in Computer Engineering</h3>
+      <p>I'm from Azerbaijan, and I came to Boston to study Computer Engineering. Circuits labs got me comfortable with an oscilloscope and a logic analyzer. Programming in C and Computer Organization showed me what the code turns into once it reaches the hardware.</p>
+      <p>The projects I enjoy most sit right on that line. For Senior Design, our team of seven built two TurtleBot4 robots that search a tile map for a target block, and I wrote the Q-learning code that decides their next move. At Cal Hacks I wrote the firmware for our ESP32 handheld. When I'm not building, I'm usually out running.</p>
+      <div class="facts">
+        <div><b>3.74</b>GPA, Dean's List</div>
+        <div><b>Dec 2026</b>Graduation</div>
+        <div><b>5</b>Languages spoken</div>
+      </div>
     </div>
-  </section>
+    <figure>
+      <img src="assets/img/robots.jpg" alt="Two TurtleBot4 robots with cameras and radios on a colored foam tile map, with green and red target blocks">
+      <figcaption>Our two TurtleBot4 robots on the Senior Design tile map</figcaption>
+    </figure>
+  </div>
+</div>
 
-  <section id="experience">
-    <h2>Experience</h2>
+<section id="projects">
+  <div class="wrap">
+    <h2 class="section-title reveal">My Projects</h2>
+    <p class="section-sub reveal">Click a project to see how it works.</p>
+    <div class="tabs" role="group" aria-label="Filter projects">
+      <button class="btn" aria-pressed="true" data-filter="all">All Projects</button>
+      <button class="btn" aria-pressed="false" data-filter="hw">Hardware &amp; Robotics</button>
+      <button class="btn" aria-pressed="false" data-filter="ml">Machine Learning</button>
+    </div>
+
+    <div class="grid">
+      <button class="card reveal" data-cat="hw" data-open="dowser">
+        <div class="thumb"><img src="assets/img/dowser-command-map.jpg" alt="Dowser command map showing ranked well candidates in Kern County"></div>
+        <div class="body">
+          <span class="kicker">Cal Hacks 13.0 · Hardware &amp; Firmware</span>
+          <h3>Dowser Field Handheld</h3>
+          <p>ESP32 firmware that streams readings from the field to a live map, and keeps working when Wi-Fi doesn't.</p>
+          <span class="more">View project →</span>
+        </div>
+      </button>
+
+      <button class="card reveal" data-cat="hw ml" data-open="sd">
+        <div class="thumb"><img src="assets/img/robots.jpg" alt="Two TurtleBot4 robots on a foam tile map"></div>
+        <div class="body">
+          <span class="kicker">Senior Design · Robotics</span>
+          <h3>Two-Robot Target Search</h3>
+          <p>Two TurtleBot4 robots search a tile map until one finds the target, then both drive to it. I wrote the Q-learning brain.</p>
+          <span class="more">View project →</span>
+        </div>
+      </button>
+
+      <button class="card reveal" data-cat="ml hw" data-open="marl">
+        <div class="thumb fit"><img src="assets/img/marl-success.png" alt="Chart of success rate against link drop probability for each policy"></div>
+        <div class="body">
+          <span class="kicker">Personal · Reinforcement Learning</span>
+          <h3>Robots With a Bad Radio Link</h3>
+          <p>A follow-up to Senior Design: what if the link between the robots keeps dropping? Rules vs. tabular Q vs. DQN.</p>
+          <span class="more">View project →</span>
+        </div>
+      </button>
+
+      <button class="card reveal" data-cat="ml" data-open="b311">
+        <div class="thumb fit"><img src="assets/img/311-curves.png" alt="ROC and precision-recall curves for the Boston 311 model"></div>
+        <div class="body">
+          <span class="kicker">Personal · Machine Learning</span>
+          <h3>Boston 311 On-Time Prediction</h3>
+          <p>Predicts, the moment a city service request comes in, whether Boston will miss its own deadline for it.</p>
+          <span class="more">View project →</span>
+        </div>
+      </button>
+
+      <button class="card reveal" data-cat="ml" data-open="markov">
+        <div class="thumb"><div class="stat" style="background:#fff;color:var(--accent)"><big>3.0%</big><span>Most-landed square: Illinois Ave</span></div></div>
+        <div class="body">
+          <span class="kicker">Personal · Probability</span>
+          <h3>Board Games as Markov Chains</h3>
+          <p>Monopoly as a 123-state Markov chain, solved exactly and then checked against a million simulated players.</p>
+          <span class="more">View project →</span>
+        </div>
+      </button>
+
+      <button class="card reveal" data-cat="ml" data-open="kaggle">
+        <div class="thumb"><div class="stat" style="background:linear-gradient(160deg,#b98a4e,#8a6233);color:#fff"><big>448</big><span>of 6,299 teams</span></div></div>
+        <div class="body">
+          <span class="kicker">Kaggle · Bronze Medal</span>
+          <h3>RSNA Knee Abnormality Detection</h3>
+          <p>A team entry in a medical imaging competition that finished in the top 7.1%.</p>
+          <span class="more">View project →</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="small-projects">
+      <a href="https://github.com/MuradEyvazovv/boston-311-service-analysis" target="_blank" rel="noopener"><b>Boston 311 Data Analysis</b><span>My first look at the city's 311 data: 6,269 requests charted by topic and department.</span></a>
+      <a href="https://github.com/MuradEyvazovv/RSA-Cryptosystem" target="_blank" rel="noopener"><b>RSA in Python</b><span>An educational RSA cryptosystem with small command-line tools.</span></a>
+      <a href="https://github.com/MuradEyvazovv/Eight-Puzzle-Board" target="_blank" rel="noopener"><b>8-Puzzle Board in Java</b><span>A Java data type for the 8-puzzle game.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="experience">
+  <div class="wrap">
+    <h2 class="section-title reveal">Work Experience</h2>
+    <p class="section-sub reveal">Where I've worked so far.</p>
     <div class="timeline">
-      <div class="item">
-        <div class="when">Jun – Aug 2026</div>
-        <div><h3>Data &amp; AI Intern · ABB Bank (Baku, Azerbaijan)</h3>
-          <p>Data team of the bank's Artificial Intelligence Center of Excellence, and Digital Channels.
-             Data preparation, analysis and applying AI to business needs.</p></div>
+      <div class="job reveal">
+        <h3>Intern, AI Center of Excellence</h3>
+        <div class="org">ABB Bank (ABB OJSC), Baku</div>
+        <div class="when">June 2026 – August 2026</div>
+        <p>Worked on the data side of the bank's AI Center of Excellence. Most of my time went into preparing and analyzing data for AI projects tied to real business needs.</p>
       </div>
-      <div class="item">
-        <div class="when">May 2025 – Feb 2026</div>
-        <div><h3>AI/ML Fellow · Break Through Tech AI (Cornell Tech, hosted at MIT)</h3>
-          <p>Selected from 4,000+ applicants. Cornell University certificate in Machine Learning Foundations (Aug 2025).</p></div>
+      <div class="job reveal">
+        <h3>AI Fellow</h3>
+        <div class="org">Break Through Tech AI · Cornell Tech program hosted at MIT</div>
+        <div class="when">May 2025 – February 2026</div>
+        <p>Selected from more than 4,000 applicants. Built and evaluated machine learning models in Python with pandas and scikit-learn, on team projects with industry mentors.</p>
       </div>
-      <div class="item">
-        <div class="when">2025 – 2026</div>
-        <div><h3>Senior Design · Multi-agent robot navigation</h3>
-          <p>Wrote the Q-learning decision module that chooses the next move for two Raspberry Pi robots
-             (<a href="https://github.com/MuradEyvazovv/SD2026">code</a>).</p></div>
+      <div class="job reveal">
+        <h3>Machine Learning Intern</h3>
+        <div class="org">A2Z Technologies, Baku</div>
+        <div class="when">May 2023 – August 2023</div>
+        <p>Built Python and SQL workflows on datasets of 10,000+ records and made data retrieval 11% faster. I also helped bring models into internal workflows, which cut processing time by 15%.</p>
       </div>
-      <div class="item">
-        <div class="when">Sep – Dec 2025</div>
-        <div><h3>Course Assistant · UMass Boston</h3>
-          <p>ENGIN 104, Introduction to Engineering.</p></div>
-      </div>
-      <div class="item">
-        <div class="when">May – Aug 2023</div>
-        <div><h3>Machine Learning Intern · A2Z Technologies (Baku)</h3>
-          <p>Python and SQL ML workflows on 10,000+ record datasets.</p></div>
+      <div class="job reveal">
+        <h3>Course Assistant</h3>
+        <div class="org">UMass Boston · ENGIN 104 Introduction to Engineering</div>
+        <div class="when">September 2025 – December 2025</div>
+        <p>Helped first-year engineering students in the intro course I once took myself.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div><h3>Languages</h3><p>Python, C, Java, SQL, Bash</p></div>
-      <div><h3>ML &amp; data</h3><p>scikit-learn, PyTorch, pandas, NumPy, Matplotlib; gradient boosting, Q-learning, DQN</p></div>
-      <div><h3>Systems</h3><p>Linux, SSH, Git/GitHub, Raspberry Pi</p></div>
-      <div><h3>Education</h3><p>B.S. Computer Engineering, Minor in Computer Science, UMass Boston, GPA 3.74</p></div>
+<section id="education">
+  <div class="wrap">
+    <h2 class="section-title reveal">Education</h2>
+    <p class="section-sub reveal">Coursework and certificates.</p>
+    <div class="edu">
+      <div class="job reveal">
+        <h3>University of Massachusetts Boston</h3>
+        <div class="org">B.S. Computer Engineering, Minor in Computer Science</div>
+        <div class="when">Graduating December 2026 · GPA 3.74 · Dean's List</div>
+        <ul>
+          <li>Operating Systems</li><li>Embedded Systems</li><li>Internet of Things</li><li>Advanced Digital Design</li>
+          <li>Computer Organization &amp; Assembly</li><li>Programming in C</li><li>Advanced Algorithms</li><li>Theory of Computation</li>
+          <li>Digital Systems</li><li>Electronics I</li><li>Signals &amp; Systems</li><li>Computer Communications &amp; Security</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <h3>Certificates</h3>
+        <div class="org" style="margin-top:14px">Machine Learning Foundations</div>
+        <div class="when">Cornell University (eCornell), through Break Through Tech · August 2025</div>
+        <div class="org">Data Science and Machine Learning: Making Data-Driven Decisions</div>
+        <div class="when">MIT IDSS online program · July 2024</div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p class="section-intro">I'm looking for full-time ML engineer or software engineer roles in the Boston area starting in 2027.
-      The best way to reach me is <a href="mailto:murad.eyvazov001@umb.edu">murad.eyvazov001@umb.edu</a>
-      or <a href="https://linkedin.com/in/muradeyvazov">LinkedIn</a>.</p>
-  </section>
+<section class="alt" id="outside">
+  <div class="wrap">
+    <h2 class="section-title reveal">Outside of Engineering</h2>
+    <p class="section-sub reveal">What I do when I'm away from the desk.</p>
+    <div class="outside">
+      <div class="reveal">
+        <h3>Red Bull Car Park Drift</h3>
+        <p>In 2024 I proposed and recruited a team of 20+ volunteers for the event in Baku. We checked tickets and seated about 1,500 guests, and settled the seat arguments on the spot.</p>
+      </div>
+      <div class="reveal">
+        <h3>Running</h3>
+        <p>I run regularly and work out. I also track my sleep, and it's clearly better on the days I run.</p>
+      </div>
+      <div class="reveal">
+        <h3>Languages</h3>
+        <p>I speak Azerbaijani, English, Russian, Turkish and Spanish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <h2>Let's Connect</h2>
+      <p>Reach out about a project or just to connect. I'm always happy to talk about robots and firmware.</p>
+      <div class="links">
+        <a href="tel:+16177778977">(617) 777-8977 <span>→</span></a>
+        <a href="mailto:murad.eyvazov001@umb.edu">murad.eyvazov001@umb.edu <span>→</span></a>
+        <a href="https://www.linkedin.com/in/muradeyvazov" target="_blank" rel="noopener">LinkedIn <span>→</span></a>
+        <a href="https://github.com/MuradEyvazovv" target="_blank" rel="noopener">GitHub <span>→</span></a>
+      </div>
+      <a class="btn solid" href="assets/Murad_Eyvazov_Resume.pdf" target="_blank" rel="noopener">See My Resume</a>
+    </div>
+    <form class="reveal" id="msg">
+      <label>First Name<input name="first" required autocomplete="given-name"></label>
+      <label>Last Name<input name="last" autocomplete="family-name"></label>
+      <label class="full">Email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="full">Message<textarea name="message" required></textarea></label>
+      <div class="full"><button class="btn solid" type="submit">Send</button></div>
+    </form>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Murad Eyvazov · I use Claude as a coding assistant. Each repo lists its data sources and methods.</div>
+  <div class="wrap">
+    <span>© 2026 Murad Eyvazov · Boston, MA</span>
+    <span><a href="https://www.linkedin.com/in/muradeyvazov" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/MuradEyvazovv" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
 </footer>
 
+<dialog id="dlg"><button class="close" aria-label="Close">×</button><div id="dlg-content"></div></dialog>
+
+<template id="p-dowser">
+  <div class="dlg-img"><img src="assets/img/dowser-command-map.jpg" alt="Dowser command map"></div>
+  <div class="dlg-body">
+    <span class="kicker">Cal Hacks 13.0 · UC Berkeley · October 2026</span>
+    <h3>Dowser Field Handheld</h3>
+    <div class="tags"><span>ESP32</span><span>Arduino C++</span><span>FreeRTOS</span><span>I2C OLED</span><span>HTTPS</span><span>Python</span></div>
+    <p>Dowser finds old oil and gas wells on historical USGS maps that are missing from California's records, and ranks them by how close they sit to places where people live. Crews then check them in the field with a handheld that streams readings to a live map. The four of us worked on the whole project together over about 40 hours, and I built all of its hardware and firmware.</p>
+    <p>The handheld is an ESP32 running about 290 lines of Arduino C++. It averages 16 ADC samples per reading, shows the value on a 128x64 OLED over I2C, and posts a reading every second over token-authenticated HTTPS. Slow Wi-Fi was freezing the screen, so I moved networking into its own FreeRTOS task pinned to core 0. If Wi-Fi fails completely, it falls back to JSON over USB serial, and a small Python bridge forwards the readings. I tested it end to end on the real device.</p>
+    <p class="note">For the demo, a potentiometer stands in for the methane sensor, since flammable gas wasn't allowed at the venue.</p>
+    <div class="dlg-links"><a class="btn solid" href="https://github.com/MuradEyvazovv/Dowser" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://dowser-ten.vercel.app" target="_blank" rel="noopener">Live Demo</a></div>
+  </div>
+</template>
+
+<template id="p-sd">
+  <div class="dlg-img"><img src="assets/img/robots.jpg" alt="Two TurtleBot4 robots on the tile map"></div>
+  <div class="dlg-body">
+    <span class="kicker">Senior Design · ENGIN 492 · 2025–2026</span>
+    <h3>Two-Robot Target Search</h3>
+    <div class="tags"><span>TurtleBot4</span><span>Python</span><span>Q-learning</span><span>MATLAB</span><span>Bash / SSH</span></div>
+    <p>Our team of seven built a system where two TurtleBot4 robots, each carrying a camera, search a 7x9 colored tile map until one of them finds a target. Then both drive to it using A*. I was on the mobility subteam, supervised by Prof. Michael Rahaim.</p>
+    <p>I started with a MATLAB simulation in the fall. We first tried a decision tree, but it needed to know where the target was, so I switched to Q-learning and wrote the Python trainer and the decision module that runs on the robots. I also designed the map so that each of the 35 interior tiles has a unique 3x3 color pattern from every direction, which lets a robot tell where it is from one camera look.</p>
+    <p>In the version on GitHub (7x9 map, seed 42), average steps drop from 57.5 to 41.5 between the first and last 100 training episodes, and the target is found in all of the last 100.</p>
+    <div class="dlg-links"><a class="btn solid" href="https://github.com/MuradEyvazovv/SD2026" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</template>
+
+<template id="p-marl">
+  <div class="dlg-img fit"><img src="assets/img/marl-success.png" alt="Success rate vs link drop probability"></div>
+  <div class="dlg-body">
+    <span class="kicker">Personal project · Reinforcement learning</span>
+    <h3>Robots With a Bad Radio Link</h3>
+    <div class="tags"><span>Python</span><span>DQN</span><span>Tabular Q-learning</span><span>Simulation</span></div>
+    <p>This picks up where Senior Design stopped. In a 7x9 gridworld, two robots search for a target while the link between them goes down with probability p at every step. I compared a hand-written rule, tabular Q-learning and a DQN on 200 held-out maps, with 5 seeds each.</p>
+    <p>With the link down 90% of the time in open field, the simple "hold" rule succeeds 17.6% of the time. Giving the agents a memory of where their partner was last seen brings the DQN to 98.6% and a memory-based rule to 97.6%.</p>
+    <div class="dlg-links"><a class="btn solid" href="https://github.com/MuradEyvazovv/multi-agent-rl-degraded-comms" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</template>
+
+<template id="p-b311">
+  <div class="dlg-img fit"><img src="assets/img/311-curves.png" alt="Model evaluation curves"></div>
+  <div class="dlg-body">
+    <span class="kicker">Personal project · Machine learning</span>
+    <h3>Boston 311 On-Time Prediction</h3>
+    <div class="tags"><span>Python</span><span>scikit-learn</span><span>Gradient boosting</span><span>pandas</span></div>
+    <p>When someone reports a pothole or a broken streetlight, the city sets a deadline for closing the request. This model predicts, at the moment a request comes in, whether the city will miss that deadline, so a department gets an early warning.</p>
+    <p>I trained on 2025 requests and tested on the first half of 2026, using only information available at submission time so nothing leaks from the future. On 137,225 test requests it reached a ROC-AUC of 0.893, against 0.867 for a baseline built from each request type's history. Of the 10% of requests it flags as most at risk, 90.3% really were late.</p>
+    <div class="dlg-links"><a class="btn solid" href="https://github.com/MuradEyvazovv/boston-311-on-time-prediction" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</template>
+
+<template id="p-markov">
+  <div class="dlg-body">
+    <span class="kicker">Personal project · Probability</span>
+    <h3>Board Games as Markov Chains</h3>
+    <div class="tags"><span>Python</span><span>NumPy</span><span>SciPy</span><span>pytest</span></div>
+    <p>Monopoly becomes a 123-state Markov chain once you track doubles and jail turns. Solving it exactly shows Illinois Avenue is the most-landed property at about 3.0%, and the full table matches a published one to within 0.0001 percentage points. A Monte Carlo run of a million simulated players agrees.</p>
+    <p>The same tools give Chutes and Ladders an expected game length of 39.2 turns, and explain why another published figure of 39.6 comes from a slightly different board.</p>
+    <div class="dlg-links"><a class="btn solid" href="https://github.com/MuradEyvazovv/board-game-markov-chains" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</template>
+
+<template id="p-kaggle">
+  <div class="dlg-body">
+    <span class="kicker">Kaggle competition · October 2026</span>
+    <h3>RSNA Knee Abnormality Detection</h3>
+    <div class="tags"><span>Bronze medal</span><span>Medical imaging</span><span>Team entry</span></div>
+    <p>Our team trained its own model in a short time and placed 448th out of 6,299 teams, in the top 7.1%, which earned a Kaggle bronze medal.</p>
+  </div>
+</template>
+
+<script>
+// filter tabs
+document.querySelectorAll('.tabs .btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.filter;
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hidden',f!=='all'&&!c.dataset.cat.split(' ').includes(f)));
+}));
+// project dialog
+const dlg=document.getElementById('dlg'),box=document.getElementById('dlg-content');
+document.querySelectorAll('[data-open]').forEach(c=>c.addEventListener('click',()=>{
+  box.replaceChildren(document.getElementById('p-'+c.dataset.open).content.cloneNode(true));
+  dlg.showModal();
+}));
+dlg.querySelector('.close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+// contact form: GitHub Pages has no backend, so it opens the visitor's email app
+document.getElementById('msg').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.target);
+  const name=(d.get('first')+' '+d.get('last')).trim();
+  const body=encodeURIComponent(d.get('message')+'\n\n'+name+'\n'+d.get('email'));
+  location.href='mailto:murad.eyvazov001@umb.edu?subject='+encodeURIComponent('Hello from '+name)+'&body='+body;
+});
+// fade-in on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
