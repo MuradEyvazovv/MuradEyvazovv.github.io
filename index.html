@@ -5,14 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murad Eyvazov | Portfolio</title>
 <meta name="description" content="Murad Eyvazov, Computer Engineering student at UMass Boston. Robotics, embedded firmware and machine learning projects.">
+<link rel="canonical" href="https://muradeyvazov.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#f2efe8">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muradeyvazov.com/">
+<meta property="og:title" content="Murad Eyvazov | Portfolio">
+<meta property="og:description" content="Computer Engineering, UMass Boston. Robotics, firmware and machine learning.">
+<meta property="og:image" content="https://muradeyvazov.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muradeyvazov.com/assets/og.jpg">
+<script>
+// apply saved theme before paint, so there is no flash
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f3f1ec; --panel:#ebe8e1; --ink:#1d2a29; --muted:#5d6866; --line:#1d2a29;
-  --soft:#d9d5cc; --accent:#2f5d55; --white:#fbfaf7;
+  --bg:#f2efe8; --panel:#dde0d9; --ink:#0b2e2e; --muted:#637775; --line:#0b2e2e;
+  --soft:#c4cec7; --accent:#1f5754; --white:#faf9f6; --thumb:#dde0d9; --chart:#fff;
+  --pop:#c9a96e; --popink:#14110d;
+  color-scheme:light;
 }
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1a19; --panel:#11231f; --ink:#ebe6da; --muted:#a2b0ab; --line:#cdbf9f;
+    --soft:#22362f; --accent:#7fb3a6; --white:#132724; --thumb:#183029; --chart:#f2efe8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1a19; --panel:#11231f; --ink:#ebe6da; --muted:#a2b0ab; --line:#cdbf9f;
+  --soft:#22362f; --accent:#7fb3a6; --white:#132724; --thumb:#183029; --chart:#f2efe8;
+  color-scheme:dark;
+}
+.theme-toggle{width:36px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.theme-toggle svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+.theme-toggle .moon{display:none}
+:root[data-theme="dark"] .theme-toggle .sun{display:none}
+:root[data-theme="dark"] .theme-toggle .moon{display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .theme-toggle .sun{display:none}
+  :root:not([data-theme="light"]) .theme-toggle .moon{display:block}
+}
+.form-status{font-size:14px;color:var(--muted);margin-top:10px;min-height:1.4em}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -55,7 +96,7 @@ section{padding:96px 0}
 .about p{margin-bottom:20px;max-width:470px}
 .about figure{position:relative;min-height:440px}
 .about figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.about figcaption{position:absolute;left:16px;bottom:14px;background:rgba(251,250,247,.9);font-size:12px;padding:4px 10px}
+.about figcaption{position:absolute;left:16px;bottom:14px;background:var(--white);font-size:12px;padding:4px 10px}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;padding-top:24px;border-top:1px solid var(--soft)}
 .facts div{font-size:13px;color:var(--muted)}
 .facts b{display:block;font-family:Jost;font-weight:400;font-size:26px;color:var(--ink)}
@@ -66,10 +107,10 @@ section{padding:96px 0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .card{background:var(--white);border:1px solid var(--soft);cursor:pointer;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(29,42,41,.12)}
-.card .thumb{aspect-ratio:4/3;overflow:hidden;background:#e4e0d8;width:100%}
+.card .thumb{aspect-ratio:4/3;overflow:hidden;background:var(--thumb);width:100%}
 .card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .card:hover .thumb img{transform:scale(1.04)}
-.card .thumb.fit img{object-fit:contain;padding:14px;background:#fff}
+.card .thumb.fit img{object-fit:contain;padding:14px;background:var(--chart)}
 .thumb .stat{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Jost;text-align:center;padding:20px}
 .thumb .stat big{font-size:58px;line-height:1;font-weight:300}
 .thumb .stat span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:10px}
@@ -87,9 +128,9 @@ section{padding:96px 0}
 /* dialog */
 dialog{border:none;padding:0;max-width:860px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);margin:auto;max-height:90vh}
 dialog::backdrop{background:rgba(20,28,27,.6)}
-.dlg-img{background:#e4e0d8;max-height:420px;overflow:hidden}
+.dlg-img{background:var(--thumb);max-height:420px;overflow:hidden}
 .dlg-img img{width:100%;max-height:420px;object-fit:cover}
-.dlg-img.fit img{object-fit:contain;background:#fff;padding:16px}
+.dlg-img.fit img{object-fit:contain;background:var(--chart);padding:16px}
 .dlg-body{padding:34px 40px 40px}
 .dlg-body h3{font-size:34px;margin:6px 0 16px}
 .dlg-body p{margin-bottom:14px}
@@ -153,6 +194,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   section{padding:68px 0}
   .dlg-body{padding:26px 22px 30px}
 }
+
+/* contrast color: champagne gold for calls to action */
+.portrait{background:linear-gradient(160deg,#1f5754,#0b2e2e)}
+.btn.solid,.tabs .btn[aria-pressed="true"]{background:var(--pop);border-color:var(--pop);color:var(--popink)}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.card .more,.contact .links a span{color:var(--pop)}
+.note{border-left-color:var(--pop)}
 </style>
 </head>
 <body>
@@ -164,6 +212,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a class="btn" href="#top">Home</a>
       <a class="btn" href="#projects">View Projects</a>
       <a class="btn solid" href="#contact">Get In Touch</a>
+      <button class="btn theme-toggle" type="button" aria-label="Switch light or dark mode" title="Light / dark mode"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
     </nav>
   </div>
 </header>
@@ -256,7 +305,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </button>
 
       <button class="card reveal" data-cat="ml" data-open="markov">
-        <div class="thumb"><div class="stat" style="background:#fff;color:var(--accent)"><big>3.0%</big><span>Most-landed square: Illinois Ave</span></div></div>
+        <div class="thumb"><div class="stat" style="background:var(--white);color:var(--accent)"><big>3.0%</big><span>Most-landed square: Illinois Ave</span></div></div>
         <div class="body">
           <span class="kicker">Personal · Probability</span>
           <h3>Board Games as Markov Chains</h3>
@@ -382,7 +431,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <label>Last Name<input name="last" autocomplete="family-name"></label>
       <label class="full">Email<input name="email" type="email" required autocomplete="email"></label>
       <label class="full">Message<textarea name="message" required></textarea></label>
-      <div class="full"><button class="btn solid" type="submit">Send</button></div>
+      <div class="full"><button class="btn solid" type="submit">Send</button><div class="form-status" role="status" aria-live="polite"></div></div>
     </form>
   </div>
 </section>
@@ -482,16 +531,38 @@ document.querySelectorAll('[data-open]').forEach(c=>c.addEventListener('click',(
 }));
 dlg.querySelector('.close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-// contact form: GitHub Pages has no backend, so it opens the visitor's email app
-document.getElementById('msg').addEventListener('submit',e=>{
-  e.preventDefault();const d=new FormData(e.target);
+// contact form: sends through Formspree when FORM_ID is set, otherwise opens the visitor's email app
+const FORM_ID='xwlbelgl';
+document.getElementById('msg').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,d=new FormData(f),st=f.querySelector('.form-status');
   const name=(d.get('first')+' '+d.get('last')).trim();
-  const body=encodeURIComponent(d.get('message')+'\n\n'+name+'\n'+d.get('email'));
-  location.href='mailto:murad.eyvazov001@umb.edu?subject='+encodeURIComponent('Hello from '+name)+'&body='+body;
+  if(!FORM_ID){
+    const body=encodeURIComponent(d.get('message')+'\n\n'+name+'\n'+d.get('email'));
+    location.href='mailto:murad.eyvazov001@umb.edu?subject='+encodeURIComponent('Hello from '+name)+'&body='+body;return;
+  }
+  st.textContent='Sending...';
+  try{
+    const r=await fetch('https://formspree.io/f/'+FORM_ID,{method:'POST',body:d,headers:{Accept:'application/json'}});
+    if(!r.ok)throw new Error(r.status);
+    f.reset();st.textContent='Thanks, your message was sent. I will get back to you soon.';
+  }catch(err){st.textContent='Something went wrong. Please email me at murad.eyvazov001@umb.edu.';}
+});
+// light / dark toggle, remembered per visitor
+document.querySelector('.theme-toggle').addEventListener('click',()=>{
+  const root=document.documentElement;
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark';
+  try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
 });
 // fade-in on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<!-- Cloudflare Web Analytics: paste the site token below to turn it on -->
+<script>
+(function(){const CF_TOKEN='3b81cb41345f42c88b066bc8177830ae';if(!CF_TOKEN)return;
+const s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';
+s.setAttribute('data-cf-beacon',JSON.stringify({token:CF_TOKEN}));document.body.appendChild(s);})();
 </script>
 </body>
 </html>
