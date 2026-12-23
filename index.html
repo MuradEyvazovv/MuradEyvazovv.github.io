@@ -215,7 +215,6 @@ form input.bad,form textarea.bad{border-color:#b4443c}
 .d{display:inline-block;white-space:pre}
 .pop .d{animation:digit .55s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i)*50ms)}
 @keyframes digit{from{opacity:0;transform:translateY(.45em);filter:blur(4px)}}
-.now .w{display:inline-block;white-space:pre;animation:word .6s ease-out both;animation-delay:calc(.3s + var(--i)*45ms)}
 @keyframes word{from{opacity:0;filter:blur(6px);transform:translateY(3px)}}
 .send-label{display:inline-block}
 .send-label.swap{animation:swap .35s ease-out}
@@ -224,7 +223,7 @@ form input.bad,form textarea.bad{border-color:#b4443c}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:-150% 0}}
 .portrait{transition:transform .5s ease-out;will-change:transform}
 .portrait.tilting{transition:transform .08s linear}
-@media (prefers-reduced-motion:reduce){.shake,.pop .d,.now .w,.send-label.swap,.send-label.shimmer{animation:none}.portrait{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.shake,.pop .d,.send-label.swap,.send-label.shimmer{animation:none}.portrait{transform:none!important}}
 .reveal{}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important}}
@@ -258,9 +257,6 @@ form input.bad,form textarea.bad{border-color:#b4443c}
 .note{border-left-color:var(--pop)}
 
 /* personal version */
-.now{font-size:15px;color:var(--ink);border-left:2px solid var(--pop);padding-left:12px;margin-bottom:10px}
-.clocks{font-size:14px;color:var(--muted);margin-bottom:28px}
-.clocks span{font-variant-numeric:tabular-nums;color:var(--ink)}
 /* full-width layout: content spans the screen edge to edge on desktop */
 @media (min-width:901px){
   .wrap{max-width:none;padding:0 clamp(28px,4vw,72px)}
@@ -298,9 +294,7 @@ form input.bad,form textarea.bad{border-color:#b4443c}
     <div class="divider"></div>
     <div class="reveal">
       <h1>Murad Eyvazov</h1>
-      <p>I'm a senior Computer Engineering student at UMass Boston, minoring in Computer Science. I like work where code has to deal with the physical world, like robots on a tile map or a handheld device with flaky Wi-Fi. Welcome to my portfolio of projects from the lab and from hackathons.</p>
-      <p class="now"><b>Now, December 2026:</b> finishing my last semester (Operating Systems, Embedded Systems, Internet of Things) and graduating this month.</p>
-      <p class="clocks">Boston <span data-tz="America/New_York"></span> · Baku <span data-tz="Asia/Baku"></span></p>
+      <p>I'm a senior Computer Engineering student at UMass Boston, minoring in Computer Science. I like work where code has to deal with the physical world, such as robots on a tile map or a handheld device with flaky Wi-Fi. Welcome to my portfolio of projects from the lab and from hackathons.</p>
       <div class="actions">
         <a class="btn go" href="#projects">View Projects</a>
         <a class="btn go" href="#contact">Get In Touch</a>
@@ -606,11 +600,6 @@ function splitNums(root){root.querySelectorAll('.facts b,.num').forEach(el=>{
 });}
 splitNums(document);
 // Now line appears word by word, once
-(()=>{const n=document.querySelector('.now');let i=0;
-  n.querySelectorAll('b').forEach(b=>b.dataset.b=1);
-  const wrap=t=>t.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?w:'<span class="w" style="--i:'+(i++)+'">'+w+'</span>').join('');
-  n.innerHTML=[...n.childNodes].map(c=>c.nodeType===3?wrap(c.textContent):'<b>'+wrap(c.textContent)+'</b>').join('');
-})();
 // photo leans toward the mouse
 (()=>{const p=document.querySelector('.portrait');if(!p||!matchMedia('(hover:hover)').matches)return;
   p.addEventListener('mousemove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -624,9 +613,6 @@ document.querySelector('.theme-toggle').addEventListener('click',()=>{
   root.dataset.theme=dark?'light':'dark';
   try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
 });
-// local times for Boston and Baku
-function clocks(){document.querySelectorAll('[data-tz]').forEach(e=>e.textContent=new Date().toLocaleTimeString('en-US',{timeZone:e.dataset.tz,hour:'numeric',minute:'2-digit'}));}
-clocks();setInterval(clocks,30000);
 // fade-in on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
