@@ -119,6 +119,10 @@ section{padding:96px 0}
 .card p{font-size:14.5px;color:var(--muted)}
 .card .meta{font-size:13px;color:var(--muted)}
 .card.hidden{display:none}
+.shots{display:flex;align-items:flex-start;gap:clamp(12px,1.6vw,24px)}
+.shots img{min-width:0;width:100%;height:auto;display:block}
+.lab{margin-top:clamp(44px,5vw,72px)}
+.events{gap:clamp(24px,3.5vw,56px);max-width:1100px;margin:clamp(24px,3.5vw,56px) auto 0}
 .small-projects{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .small-projects a{display:block;border:1px solid var(--soft);padding:18px 20px;text-decoration:none;background:var(--white);transition:border-color .2s}
 .small-projects a:hover{border-color:var(--ink)}
@@ -147,9 +151,14 @@ dialog::backdrop{background:rgba(20,28,27,.6)}
 .job .org{font-weight:500;margin-top:4px}
 .job .when{font-size:13px;color:var(--muted);margin-bottom:14px}
 .job p{font-size:15px;color:var(--muted)}
-.edu{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
-.edu ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.edu li{font-size:12.5px;border:1px solid var(--soft);padding:3px 10px}
+.edu{display:grid;grid-template-columns:minmax(260px,1fr) 1.6fr;gap:clamp(40px,6vw,120px);align-items:start;max-width:1240px;margin:0 auto}
+.edu h2{font-size:clamp(32px,3vw,44px);font-weight:400;margin-bottom:44px}
+.edu-item{margin-bottom:36px}
+.edu-item h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;margin-bottom:6px}
+.edu-item p{font-size:15px;line-height:1.75;opacity:.85}
+.edu-item .courses{font-size:13.5px;color:var(--muted);opacity:1;margin-top:8px;max-width:380px;line-height:1.7}
+.edu-photo{margin:clamp(40px,4vw,70px) 0 0}
+.edu-photo img{width:100%;height:auto;display:block}
 
 /* outside */
 .life{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.5vw,56px);max-width:1100px;margin:0 auto}
@@ -225,6 +234,7 @@ form input.bad,form textarea.bad{border-color:#b4443c}
   .hero .divider{display:none}
   .portrait{margin:0 auto;max-width:320px;font-size:64px}
   .about,.contact,.edu,.timeline{grid-template-columns:1fr}
+  .edu-photo{margin-top:0}
   .about .text{padding:48px 28px}
   .about figure{min-height:320px}
   .grid,.small-projects{grid-template-columns:1fr 1fr}
@@ -233,6 +243,9 @@ form input.bad,form textarea.bad{border-color:#b4443c}
 @media (max-width:600px){
   .wrap{padding:0 16px}
   .grid,.small-projects,form{grid-template-columns:1fr}
+  .shots{flex-wrap:wrap}
+  .lab img{flex-basis:calc(50% - 12px)!important}
+  .events img{flex-basis:100%!important}
   section{padding:68px 0}
   .dlg-body{padding:26px 22px 30px}
 }
@@ -260,6 +273,8 @@ form input.bad,form textarea.bad{border-color:#b4443c}
   .about p{max-width:620px}
   .about figure{min-height:560px}
 }
+.portrait{aspect-ratio:1;background:none}
+@media (min-width:901px){.portrait{max-width:620px}}
 </style>
 </head>
 <body>
@@ -279,7 +294,7 @@ form input.bad,form textarea.bad{border-color:#b4443c}
 <main id="top">
 <div class="wrap">
   <div class="hero">
-    <div class="portrait reveal" role="img" aria-label="Photo placeholder">ME<small>Photo coming soon</small></div>
+    <div class="portrait reveal"><img src="assets/img/hero.jpg" width="1400" height="1400" alt="Murad sitting on a railing at a football stadium"></div>
     <div class="divider"></div>
     <div class="reveal">
       <h1>Murad Eyvazov</h1>
@@ -349,6 +364,12 @@ form input.bad,form textarea.bad{border-color:#b4443c}
       <a href="https://github.com/MuradEyvazovv/RSA-Cryptosystem" target="_blank" rel="noopener"><b>RSA in Python</b><span>An educational RSA cryptosystem.</span></a>
       <a href="https://github.com/MuradEyvazovv/Eight-Puzzle-Board" target="_blank" rel="noopener"><b>8-Puzzle Board in Java</b><span>A Java data type for the 8-puzzle.</span></a>
     </div>
+    <div class="shots lab">
+      <img src="assets/img/lab-scope.jpg" width="1400" height="1050" style="flex:1.333 1 0" alt="Tektronix oscilloscope showing two sine waves" loading="lazy">
+      <img src="assets/img/lab-zybo.jpg" width="1400" height="1050" style="flex:1.333 1 0" alt="Zybo FPGA board with its LEDs lit" loading="lazy">
+      <img src="assets/img/lab-esp32.jpg" width="1050" height="1400" style="flex:0.750 1 0" alt="ESP32 on a breadboard with a small screen reading Dowser Probe" loading="lazy">
+      <img src="assets/img/lab-stm32.jpg" width="1050" height="1400" style="flex:0.750 1 0" alt="STM32 board wired to a stepper motor" loading="lazy">
+    </div>
   </div>
 </section>
 
@@ -386,25 +407,27 @@ form input.bad,form textarea.bad{border-color:#b4443c}
 
 <section id="education">
   <div class="wrap">
-    <h2 class="section-title reveal">Education</h2>
     <div class="edu">
-      <div class="job reveal">
-        <h3>University of Massachusetts Boston</h3>
-        <div class="org">B.S. Computer Engineering, Minor in Computer Science</div>
-        <div class="when">Graduating December 2026 · GPA 3.74 · Dean's List</div>
-        <ul>
-          <li>Operating Systems</li><li>Embedded Systems</li><li>Internet of Things</li><li>Advanced Digital Design</li>
-          <li>Computer Organization &amp; Assembly</li><li>Programming in C</li><li>Advanced Algorithms</li><li>Theory of Computation</li>
-          <li>Digital Systems</li><li>Electronics I</li><li>Signals &amp; Systems</li><li>Computer Communications &amp; Security</li>
-        </ul>
+      <div class="reveal">
+        <h2>Education</h2>
+        <div class="edu-item">
+          <h3>University of Massachusetts Boston</h3>
+          <p>B.S. Computer Engineering, Minor in Computer Science</p>
+          <p>Graduating December 2026 · GPA 3.74 · Dean's List</p>
+          <p class="courses">Operating Systems, Embedded Systems, Internet of Things, Advanced Digital Design, Computer Organization &amp; Assembly, Programming in C, Advanced Algorithms, Theory of Computation, Signals &amp; Systems, Computer Communications &amp; Security</p>
+        </div>
+        <div class="edu-item">
+          <h3>Machine Learning Foundations</h3>
+          <p>Cornell University (eCornell), through Break Through Tech</p>
+          <p>August 2025</p>
+        </div>
+        <div class="edu-item">
+          <h3>Data Science and Machine Learning</h3>
+          <p>MIT IDSS online program</p>
+          <p>July 2024</p>
+        </div>
       </div>
-      <div class="job reveal">
-        <h3>Certificates</h3>
-        <div class="org" style="margin-top:14px">Machine Learning Foundations</div>
-        <div class="when">Cornell University (eCornell), through Break Through Tech · August 2025</div>
-        <div class="org">Data Science and Machine Learning: Making Data-Driven Decisions</div>
-        <div class="when">MIT IDSS online program · July 2024</div>
-      </div>
+      <figure class="edu-photo reveal"><img src="assets/img/edu-ceremony.jpg" alt="Students holding certificates on stage at a UMass Boston ceremony" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -416,6 +439,11 @@ form input.bad,form textarea.bad{border-color:#b4443c}
       <img src="assets/img/life-snowboard.jpg" alt="Murad snowboarding on a mountain, in helmet and goggles" loading="lazy">
       <img src="assets/img/life-golf.jpg" alt="Murad on a golf course with a driver" loading="lazy">
       <img src="assets/img/life-jiujitsu.jpg" alt="Jiu-jitsu class sitting on the mats" loading="lazy">
+    </div>
+    <div class="shots events">
+      <img src="assets/img/out-calhacks.jpg" width="1400" height="1050" style="flex:1.333 1 0" alt="Four people in front of a Cal Hacks banner" loading="lazy">
+      <img src="assets/img/out-mun.jpg" width="1400" height="1119" style="flex:1.251 1 0" alt="Model United Nations group holding award certificates" loading="lazy">
+      <img src="assets/img/out-gp.jpg" width="1400" height="1050" style="flex:1.333 1 0" alt="Race marshals gathered around a car on a street circuit" loading="lazy">
     </div>
   </div>
 </section>
