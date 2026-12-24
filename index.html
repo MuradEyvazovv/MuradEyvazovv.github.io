@@ -130,8 +130,6 @@ section{padding:96px 0}
 .small-projects span{font-size:13.5px;color:var(--muted)}
 
 /* dialog */
-dialog{border:none;padding:0;max-width:860px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);margin:auto;max-height:90vh}
-dialog::backdrop{background:rgba(20,28,27,.6)}
 .dlg-img{background:var(--thumb);max-height:420px;overflow:hidden}
 .dlg-img img{width:100%;max-height:420px;object-fit:cover}
 .dlg-img.fit img{object-fit:contain;background:var(--chart);padding:16px}
@@ -141,7 +139,6 @@ dialog::backdrop{background:rgba(20,28,27,.6)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
 .tags span{font-size:12px;border:1px solid var(--soft);padding:3px 10px;background:var(--white)}
 .dlg-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.close{position:sticky;top:0;float:right;margin:12px 12px 0 0;width:38px;height:38px;border:1px solid var(--line);background:var(--bg);font-size:20px;cursor:pointer;z-index:2}
 .note{font-size:13px;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px}
 
 /* experience + education */
@@ -271,6 +268,49 @@ form input.bad,form textarea.bad{border-color:#b4443c}
 }
 .portrait{aspect-ratio:1;background:none}
 @media (min-width:901px){.portrait{max-width:620px}}
+.xp{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px;max-width:1200px;margin:0 auto}
+.xp .timeline{grid-template-columns:1fr;grid-auto-rows:1fr;gap:18px}
+.xp-photo{margin:0}
+.xp-photo img{width:100%;height:auto;display:block}
+.xp .job{display:flex;flex-direction:column;justify-content:center;padding:14px 24px}
+@media (max-width:1100px){.xp{grid-template-columns:1fr}.xp-photo{max-width:420px;margin:0 auto}}
+.job{background:none;border:none;padding:0}
+.job h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600}
+.job .org,.job .when{font-size:14px}
+.xp .timeline{grid-auto-rows:auto;align-content:space-between;gap:28px}
+.xp .job{display:block;padding:0}
+.pj-media{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:24px}
+.pj-media figure{margin:0;max-width:100%}
+.pj-media img,.pj-media video{display:block;height:260px;width:auto;max-width:100%;object-fit:contain}
+.num{white-space:nowrap}
+@media (max-width:800px){.pj-media img,.pj-media video{height:auto;width:100%}.pj-media figure{width:100%}}
+/* project section, same page */
+#pview{display:none;max-width:900px;margin:0 auto;padding:24px 22px 80px;min-height:80vh}
+body.viewing #pview{display:block}
+body.viewing main>:not(#pview){display:none}
+#pview .back{display:inline-block;font-size:14px;text-decoration:none;color:var(--ink);margin-bottom:28px}
+#pview .pj-head{text-align:center;margin-bottom:32px}
+#pview .pj-head h3{font-size:clamp(32px,4vw,46px);font-weight:300;line-height:1.15;margin-top:8px}
+#pview .dlg-img{background:none;max-height:none}
+#pview .dlg-img img{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:520px}
+#pview .dlg-body{max-width:680px;margin:0 auto;padding:32px 0 0}
+.pnav{display:flex;justify-content:space-between;margin-top:56px}
+.pnav button{border:none;background:none;color:var(--ink);font-size:40px;font-weight:300;line-height:1;padding:8px 16px;cursor:pointer}
+#pview{max-width:1040px}
+#pview .dlg-img img,.pj-media img,.pj-media video{cursor:zoom-in}
+.pj-media{display:block;margin-top:48px}
+.pj-media .row{display:flex;align-items:flex-start;gap:16px;margin:0 auto 16px}
+.pj-media .row.narrow{max-width:640px}
+.pj-media .row>*{display:block;min-width:0;width:100%;height:auto}
+#lb{border:none;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(8,16,15,.95)}
+#lb-stage{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:56px}
+#lb-stage>*{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+#lb button{position:absolute;z-index:1;border:none;background:none;color:#fff;font-size:42px;font-weight:300;line-height:1;padding:8px 14px;cursor:pointer}
+#lb .x{top:8px;right:10px}
+#lb .prev{left:4px;top:50%;transform:translateY(-50%)}
+#lb .next{right:4px;top:50%;transform:translateY(-50%)}
+#lb.one .prev,#lb.one .next{display:none}
+@media (max-width:700px){.pj-media .row{flex-direction:column}.pj-media .row>*{flex:none!important}#lb-stage{padding:56px 8px}#lb .prev,#lb .next{top:auto;bottom:8px;transform:none}}
 </style>
 </head>
 <body>
@@ -317,7 +357,7 @@ form input.bad,form textarea.bad{border-color:#b4443c}
       </div>
     </div>
     <figure>
-      <img src="assets/img/robots.jpg" alt="Two TurtleBot4 robots with cameras and radios on a colored foam tile map, with green and red target blocks">
+      <img src="assets/img/robots.jpg?v=2" alt="Two TurtleBot4 robots with cameras and radios on a colored foam tile map, with green and red target blocks">
       <figcaption>Our two TurtleBot4 robots on the Senior Design tile map</figcaption>
     </figure>
   </div>
@@ -329,7 +369,7 @@ form input.bad,form textarea.bad{border-color:#b4443c}
     <h2 class="section-title">Projects</h2>
     <div class="grid">
       <button class="card" data-open="sd">
-        <div class="thumb"><img src="assets/img/robots.jpg" alt="Two TurtleBot4 robots on a foam tile map"></div>
+        <div class="thumb"><img src="assets/img/robots.jpg?v=2" alt="Two TurtleBot4 robots on a foam tile map"></div>
         <div class="body"><span class="meta">Senior Design · 2026</span><h3>Two-Robot Target Search</h3><p>Two TurtleBot4 robots search a tile map for a target. I wrote the Q-learning part.</p></div>
       </button>
       <button class="card" data-open="dowser">
@@ -370,6 +410,7 @@ form input.bad,form textarea.bad{border-color:#b4443c}
 <section class="alt" id="experience">
   <div class="wrap">
     <h2 class="section-title reveal">Work Experience</h2>
+    <div class="xp">
     <div class="timeline">
       <div class="job reveal">
         <h3>Intern, AI Center of Excellence</h3>
@@ -395,6 +436,8 @@ form input.bad,form textarea.bad{border-color:#b4443c}
         <div class="when">September 2025 – December 2025</div>
         <p>Helped first-year engineering students in the intro course I once took myself.</p>
       </div>
+    </div>
+    <figure class="xp-photo reveal"><img src="assets/img/xp-abb.jpg" width="787" height="1400" alt="ABB Bank atrium with a tall plant wall in Baku" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -466,7 +509,13 @@ form input.bad,form textarea.bad{border-color:#b4443c}
     <div class="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--ink)"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="var(--white)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Message sent. Thanks!</div>
   </div>
 </section>
+<section id="pview">
+  <a class="back" href="#projects">‹ Back to Portfolio</a>
+  <div id="pview-content"></div>
+  <div class="pnav"><button class="prev" aria-label="Previous project">‹</button><button class="next" aria-label="Next project">›</button></div>
+</section>
 </main>
+<dialog id="lb" aria-label="Enlarged view"><button class="x" aria-label="Close">×</button><button class="prev" aria-label="Previous picture">‹</button><div id="lb-stage"></div><button class="next" aria-label="Next picture">›</button></dialog>
 
 <footer>
   <div class="wrap">
@@ -475,63 +524,62 @@ form input.bad,form textarea.bad{border-color:#b4443c}
   </div>
 </footer>
 
-<dialog id="dlg"><button class="close" aria-label="Close">×</button><div id="dlg-content"></div></dialog>
 
 <template id="p-dowser">
+  <div class="pj-head"><span class="kicker">Cal Hacks 13.0 · UC Berkeley · October 2026</span>
+    <h3>Dowser Field Handheld</h3></div>
   <div class="dlg-img"><img src="assets/img/dowser-command-map.jpg" alt="Dowser command map"></div>
   <div class="dlg-body">
-    <span class="kicker">Cal Hacks 13.0 · UC Berkeley · October 2026</span>
-    <h3>Dowser Field Handheld</h3>
-    <div class="tags"><span>ESP32</span><span>Arduino C++</span><span>FreeRTOS</span><span>I2C OLED</span><span>HTTPS</span><span>Python</span></div>
     <p>Dowser finds old oil and gas wells on historical USGS maps that are missing from California's records, and ranks them by how close they sit to places where people live. Crews then check them in the field with a handheld that streams readings to a live map. The four of us worked on the whole project together over about 40 hours, and I built all of its hardware and firmware.</p>
     <p>The handheld is an ESP32 running about 290 lines of Arduino C++. It averages 16 ADC samples per reading, shows the value on a 128x64 OLED over I2C, and posts a reading every second over token-authenticated HTTPS. Slow Wi-Fi was freezing the screen, so I moved networking into its own FreeRTOS task pinned to core 0. If Wi-Fi fails completely, it falls back to JSON over USB serial, and a small Python bridge forwards the readings. I tested it end to end on the real device.</p>
     <p class="note">For the demo, a potentiometer stands in for the methane sensor, since flammable gas wasn't allowed at the venue.</p>
     <div class="dlg-links"><a class="btn solid go" href="https://github.com/MuradEyvazovv/Dowser" target="_blank" rel="noopener">GitHub</a><a class="btn go" href="https://dowser-ten.vercel.app" target="_blank" rel="noopener">Live Demo</a></div>
   </div>
+  <div class="pj-media"><div class="row"><video src="assets/video/calhacks-hall.mp4" poster="assets/video/calhacks-hall.jpg" autoplay muted loop playsinline style="flex:1.250 1 0" tabindex="0" aria-label="Open video"></video><img src="assets/img/out-calhacks.jpg" alt="At Cal Hacks 13.0" style="flex:1.333 1 0" tabindex="0"></div><div class="row narrow"><img src="assets/img/lab-esp32.jpg" alt="ESP32 and OLED on the breadboard" style="flex:0.750 1 0" tabindex="0"><img src="assets/img/dowser-field-detail-v2.png" alt="Field view on a phone, with simulated sensor input" style="flex:0.460 1 0" tabindex="0"></div></div>
 </template>
 
 <template id="p-sd">
-  <div class="dlg-img"><img src="assets/img/robots.jpg" alt="Two TurtleBot4 robots on the tile map"></div>
+  <div class="pj-head"><span class="kicker">Senior Design · ENGIN 492 · 2025–2026</span>
+    <h3>Two-Robot Target Search</h3></div>
+  <div class="dlg-img"><img src="assets/img/robots.jpg?v=2" alt="Two TurtleBot4 robots on the tile map"></div>
   <div class="dlg-body">
-    <span class="kicker">Senior Design · ENGIN 492 · 2025–2026</span>
-    <h3>Two-Robot Target Search</h3>
-    <div class="tags"><span>TurtleBot4</span><span>Python</span><span>Q-learning</span><span>MATLAB</span><span>Bash / SSH</span></div>
     <p>Our team of seven built a system where two TurtleBot4 robots, each carrying a camera, search a 7x9 colored tile map until one of them finds a target. Then both drive to it using A*. I was on the mobility subteam, supervised by Prof. Michael Rahaim.</p>
     <p>I started with a MATLAB simulation in the fall. We first tried a decision tree, but it needed to know where the target was, so I switched to Q-learning and wrote the Python trainer and the decision module that runs on the robots. I also designed the map so that each of the 35 interior tiles has a unique 3x3 color pattern from every direction, which lets a robot tell where it is from one camera look.</p>
     <p>In the version on GitHub (7x9 map, seed 42), average steps drop from 57.5 to 41.5 between the first and last 100 training episodes, and the target is found in all of the last 100.</p>
     <div class="dlg-links"><a class="btn solid go" href="https://github.com/MuradEyvazovv/SD2026" target="_blank" rel="noopener">GitHub</a></div>
   </div>
+  <div class="pj-media"><div class="row"><video src="assets/video/sd-robot.mp4" poster="assets/video/sd-robot.jpg" autoplay muted loop playsinline style="flex:1.250 1 0" tabindex="0" aria-label="Open video"></video><img src="assets/img/sd-whiteboard.jpg" alt="Planning at the whiteboard" style="flex:0.562 1 0" tabindex="0"></div><div class="row"><img src="assets/img/sd_training.png" alt="Q-learning results over 800 episodes" style="flex:1.566 1 0" tabindex="0"></div></div>
 </template>
 
 <template id="p-marl">
+  <div class="pj-head"><span class="kicker">Personal project · Reinforcement learning</span>
+    <h3>Robots With a Bad Radio Link</h3></div>
   <div class="dlg-img fit"><img src="assets/img/marl-success.png" alt="Success rate vs link drop probability"></div>
   <div class="dlg-body">
-    <span class="kicker">Personal project · Reinforcement learning</span>
-    <h3>Robots With a Bad Radio Link</h3>
-    <div class="tags"><span>Python</span><span>DQN</span><span>Tabular Q-learning</span><span>Simulation</span></div>
     <p>This picks up where Senior Design stopped. In a 7x9 gridworld, two robots search for a target while the link between them goes down with probability p at every step. I compared a hand-written rule, tabular Q-learning and a DQN on 200 held-out maps, with 5 seeds each.</p>
     <p>With the link down 90% of the time in open field, the simple "hold" rule succeeds <span class="num">17.6%</span> of the time. Giving the agents a memory of where their partner was last seen brings the DQN to <span class="num">98.6%</span> and a memory-based rule to <span class="num">97.6%</span>.</p>
     <div class="dlg-links"><a class="btn solid go" href="https://github.com/MuradEyvazovv/multi-agent-rl-degraded-comms" target="_blank" rel="noopener">GitHub</a></div>
   </div>
+  <div class="pj-media"><div class="row"><img src="assets/img/marl-fig-outcomes.jpg" alt="How episodes end with the link down 90% of the time" style="flex:2.610 1 0" tabindex="0"></div><div class="row"><img src="assets/img/marl-fig-episode.jpg" alt="The same episode under three policies" style="flex:3.002 1 0" tabindex="0"></div><div class="row"><img src="assets/img/marl-fig-training.jpg" alt="Learning curves" style="flex:3.095 1 0" tabindex="0"></div></div>
 </template>
 
 <template id="p-b311">
+  <div class="pj-head"><span class="kicker">Personal project · Machine learning</span>
+    <h3>Boston 311 On-Time Prediction</h3></div>
   <div class="dlg-img fit"><img src="assets/img/311-curves.png" alt="Model evaluation curves"></div>
   <div class="dlg-body">
-    <span class="kicker">Personal project · Machine learning</span>
-    <h3>Boston 311 On-Time Prediction</h3>
-    <div class="tags"><span>Python</span><span>scikit-learn</span><span>Gradient boosting</span><span>pandas</span></div>
     <p>When someone reports a pothole or a broken streetlight, the city sets a deadline for closing the request. This model predicts, at the moment a request comes in, whether the city will miss that deadline, so a department gets an early warning.</p>
     <p>I trained on 2025 requests and tested on the first half of 2026, using only information available at submission time so nothing leaks from the future. On 137,225 test requests it reached a ROC-AUC of <span class="num">0.893</span>, against 0.867 for a baseline built from each request type's history. Of the 10% of requests it flags as most at risk, 90.3% really were late.</p>
     <div class="dlg-links"><a class="btn solid go" href="https://github.com/MuradEyvazovv/boston-311-on-time-prediction" target="_blank" rel="noopener">GitHub</a></div>
   </div>
+  <div class="pj-media"><div class="row"><img src="assets/img/b311-fig-calib.jpg" alt="Calibration on the test set" style="flex:0.900 1 0" tabindex="0"><img src="assets/img/b311-fig-importance.jpg" alt="Which features matter" style="flex:0.933 1 0" tabindex="0"></div><div class="row"><img src="assets/img/b311-fig-types.jpg" alt="Late rate by request type" style="flex:1.498 1 0" tabindex="0"></div></div>
 </template>
 
 <template id="p-markov">
+  <div class="pj-head"><span class="kicker">Personal project · Probability</span>
+    <h3>Board Games as Markov Chains</h3></div>
+  <div class="dlg-img"><img src="assets/img/markov-landing.png" alt="Bar chart of how often a Monopoly token lands on each square"></div>
   <div class="dlg-body">
-    <span class="kicker">Personal project · Probability</span>
-    <h3>Board Games as Markov Chains</h3>
-    <div class="tags"><span>Python</span><span>NumPy</span><span>SciPy</span><span>pytest</span></div>
     <p>Monopoly becomes a 123-state Markov chain once you track doubles and jail turns. Solving it exactly shows Illinois Avenue is the most-landed property at about 3.0%, and the full table matches a published one to within 0.0001 percentage points. A Monte Carlo run of a million simulated players agrees.</p>
     <p>The same tools give Chutes and Ladders an expected game length of 39.2 turns, and explain why another published figure of 39.6 comes from a slightly different board.</p>
     <div class="dlg-links"><a class="btn solid go" href="https://github.com/MuradEyvazovv/board-game-markov-chains" target="_blank" rel="noopener">GitHub</a></div>
@@ -539,10 +587,10 @@ form input.bad,form textarea.bad{border-color:#b4443c}
 </template>
 
 <template id="p-kaggle">
+  <div class="pj-head"><span class="kicker">Kaggle competition · October 2026</span>
+    <h3>RSNA Knee Abnormality Detection</h3></div>
+  <div class="dlg-img"><img src="assets/img/kaggle-cert.jpg" alt="Kaggle bronze medal certificate"></div>
   <div class="dlg-body">
-    <span class="kicker">Kaggle competition · October 2026</span>
-    <h3>RSNA Knee Abnormality Detection</h3>
-    <div class="tags"><span>Bronze medal</span><span>Medical imaging</span><span>Team entry</span></div>
     <p>Our team trained its own model in a short time and placed <span class="num">448th</span> out of <span class="num">6,299</span> teams, in the top 7.1%, which earned a Kaggle bronze medal.</p>
   </div>
 </template>
@@ -555,13 +603,58 @@ document.querySelectorAll('.tabs .btn').forEach(b=>b.addEventListener('click',()
   document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hidden',f!=='all'&&!c.dataset.cat.split(' ').includes(f)));
 }));
 // project dialog
-const dlg=document.getElementById('dlg'),box=document.getElementById('dlg-content');
-document.querySelectorAll('[data-open]').forEach(c=>c.addEventListener('click',()=>{
-  box.replaceChildren(document.getElementById('p-'+c.dataset.open).content.cloneNode(true));
-  dlg.showModal();splitNums(box);
-}));
-dlg.querySelector('.close').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const box=document.getElementById('pview-content'),view=document.getElementById('pview');
+const cards=[...document.querySelectorAll('[data-open]')];let cur=0,from=null;
+history.scrollRestoration='manual';
+const jump=y=>window.scrollTo({top:y,behavior:'instant'});
+function route(){
+  const i=cards.findIndex(c=>location.hash==='#project/'+c.dataset.open);
+  const was=document.body.classList.contains('viewing');
+  document.getElementById('lb').close();
+  document.body.classList.toggle('viewing',i>=0);
+  if(i<0){
+    box.replaceChildren(); // stops videos
+    if(!was)return;
+    const t=document.getElementById(location.hash.slice(1));
+    if(from&&location.hash===from.hash)jump(from.y);else if(t)t.scrollIntoView({behavior:'instant'});else jump(0);
+    return;
+  }
+  cur=i;
+  box.replaceChildren(document.getElementById('p-'+cards[i].dataset.open).content.cloneNode(true));
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)box.querySelectorAll('video').forEach(v=>v.removeAttribute('autoplay'));
+  jump(0);
+}
+cards.forEach(c=>c.addEventListener('click',()=>{from={hash:location.hash,y:scrollY};location.hash='project/'+c.dataset.open}));
+// arrows replace the history entry, so Back returns to the homepage in one step
+const step=d=>location.replace('#project/'+cards[(cur+d+cards.length)%cards.length].dataset.open);
+view.querySelector('.prev').addEventListener('click',()=>step(-1));
+view.querySelector('.next').addEventListener('click',()=>step(1));
+view.querySelector('.back').addEventListener('click',e=>{if(from){e.preventDefault();history.back()}});
+const lb=document.getElementById('lb'),stage=document.getElementById('lb-stage');let at=0;
+const media=()=>[...box.querySelectorAll('.dlg-img img,.pj-media img,.pj-media video')];
+function zoom(i){
+  const all=media();at=(i+all.length)%all.length;
+  const m=all[at],big=document.createElement(m.tagName);
+  big.src=m.getAttribute('src');
+  if(m.tagName==='VIDEO')Object.assign(big,{controls:true,autoplay:true,muted:true,loop:true,playsInline:true});else big.alt=m.alt;
+  stage.replaceChildren(big);
+  lb.classList.toggle('one',all.length<2);
+  if(!lb.open)lb.showModal();
+}
+const open=e=>{const i=media().indexOf(e.target);if(i>=0)zoom(i)};
+box.addEventListener('click',open);
+box.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();open(e)}});
+lb.querySelector('.x').addEventListener('click',()=>lb.close());
+lb.querySelector('.prev').addEventListener('click',()=>zoom(at-1));
+lb.querySelector('.next').addEventListener('click',()=>zoom(at+1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage)lb.close()});
+lb.addEventListener('close',()=>{if(!lb.open)stage.replaceChildren()});
+addEventListener('keydown',e=>{
+  if(!document.body.classList.contains('viewing'))return;
+  const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+  if(d)lb.open?zoom(at+d):step(d);
+});
+addEventListener('hashchange',route);
 // contact form: sends through Formspree when FORM_ID is set, otherwise opens the visitor's email app
 const FORM_ID='xwlbelgl';
 document.getElementById('msg').addEventListener('submit',async e=>{
@@ -616,6 +709,7 @@ document.querySelector('.theme-toggle').addEventListener('click',()=>{
 // fade-in on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+route();
 </script>
 <!-- Cloudflare Web Analytics: paste the site token below to turn it on -->
 <script>
