@@ -311,6 +311,11 @@ body.viewing main>:not(#pview){display:none}
 #lb .next{right:4px;top:50%;transform:translateY(-50%)}
 #lb.one .prev,#lb.one .next{display:none}
 @media (max-width:700px){.pj-media .row{flex-direction:column}.pj-media .row>*{flex:none!important}#lb-stage{padding:56px 8px}#lb .prev,#lb .next{top:auto;bottom:8px;transform:none}}
+.about{grid-template-columns:11fr 9fr;background:var(--bg);box-shadow:0 0 0 clamp(14px,3.4vw,48px) var(--white)}
+.about .text{align-self:center;padding:64px clamp(28px,6vw,120px)}
+.about figure{min-height:0;aspect-ratio:1;align-self:stretch}
+.about figure img{object-position:20% 50%}
+@media (max-width:900px){.about{grid-template-columns:1fr}.about figure{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -350,15 +355,9 @@ body.viewing main>:not(#pview){display:none}
       <h3>My Path in Computer Engineering</h3>
       <p>I'm from Azerbaijan, and I came to Boston to study Computer Engineering. Circuits labs got me comfortable with an oscilloscope and a logic analyzer. Programming in C and Computer Organization showed me what the code turns into once it reaches the hardware.</p>
       <p>The projects I enjoy most sit right on that line. For Senior Design, our team of seven built two TurtleBot4 robots that search a tile map for a target block, and I wrote the Q-learning code that decides their next move. At Cal Hacks I wrote the firmware for our ESP32 handheld. When I'm not building, I'm usually out running.</p>
-      <div class="facts">
-        <div><b>3.74</b>GPA, Dean's List</div>
-        <div><b>Dec 2026</b>Graduation</div>
-        <div><b>5</b>Languages spoken</div>
-      </div>
     </div>
     <figure>
-      <img src="assets/img/robots.jpg?v=2" alt="Two TurtleBot4 robots with cameras and radios on a colored foam tile map, with green and red target blocks">
-      <figcaption>Our two TurtleBot4 robots on the Senior Design tile map</figcaption>
+      <img src="assets/img/about-solder-wide.jpg" alt="Murad soldering a small board in safety glasses">
     </figure>
   </div>
 </div>
@@ -370,27 +369,27 @@ body.viewing main>:not(#pview){display:none}
     <div class="grid">
       <button class="card" data-open="sd">
         <div class="thumb"><img src="assets/img/robots.jpg?v=2" alt="Two TurtleBot4 robots on a foam tile map"></div>
-        <div class="body"><span class="meta">Senior Design · 2026</span><h3>Two-Robot Target Search</h3><p>Two TurtleBot4 robots search a tile map for a target. I wrote the Q-learning part.</p></div>
+        <div class="body"><span class="meta">Senior Design</span><h3>Two-Robot Target Search</h3><p>Two TurtleBot4 robots search a tile map for a target. I wrote the Q-learning part.</p></div>
       </button>
       <button class="card" data-open="dowser">
         <div class="thumb"><img src="assets/img/dowser-command-map.jpg" alt="Dowser command map showing ranked well candidates in Kern County"></div>
-        <div class="body"><span class="meta">Cal Hacks · Oct 2026</span><h3>Dowser Field Handheld</h3><p>ESP32 firmware that sends field readings to a live map, even when Wi-Fi dies.</p></div>
+        <div class="body"><span class="meta">Cal Hacks</span><h3>Dowser Field Handheld</h3><p>ESP32 firmware that sends field readings to a live map, even when Wi-Fi dies.</p></div>
       </button>
       <button class="card" data-open="marl">
         <div class="thumb fit"><img src="assets/img/marl-success.png" alt="Chart of success rate against link drop probability for each policy"></div>
-        <div class="body"><span class="meta">Personal · 2026</span><h3>Robots With a Bad Radio Link</h3><p>What happens to the Senior Design robots when their radio link keeps dropping.</p></div>
+        <div class="body"><span class="meta">Personal</span><h3>Robots With a Bad Radio Link</h3><p>What happens to the Senior Design robots when their radio link keeps dropping.</p></div>
       </button>
       <button class="card" data-open="b311">
         <div class="thumb fit"><img src="assets/img/311-curves.png" alt="ROC and precision-recall curves for the Boston 311 model"></div>
-        <div class="body"><span class="meta">Personal · 2026</span><h3>Boston 311 On-Time Prediction</h3><p>Predicts whether the city will miss its own deadline for a service request.</p></div>
+        <div class="body"><span class="meta">Personal</span><h3>Boston 311 On-Time Prediction</h3><p>Predicts whether the city will miss its own deadline for a service request.</p></div>
       </button>
       <button class="card" data-open="markov">
         <div class="thumb fit"><img src="assets/img/markov-landing.png" alt="Bar chart of how often a Monopoly token lands on each square"></div>
-        <div class="body"><span class="meta">Personal · 2026</span><h3>Board Games as Markov Chains</h3><p>Monopoly solved exactly as a 123-state chain, then checked by simulation.</p></div>
+        <div class="body"><span class="meta">Personal</span><h3>Board Games as Markov Chains</h3><p>Monopoly solved exactly as a 123-state chain, then checked by simulation.</p></div>
       </button>
       <button class="card" data-open="kaggle">
         <div class="thumb"><div class="stat" style="background:linear-gradient(160deg,#b98a4e,#8a6233);color:#fff"><big class="num">448</big><span>of 6,299 teams</span></div></div>
-        <div class="body"><span class="meta">Kaggle · Oct 2026</span><h3>RSNA Knee Abnormality Detection</h3><p>Team entry in a medical imaging competition. Bronze medal, top 7.1%.</p></div>
+        <div class="body"><span class="meta">Kaggle</span><h3>RSNA Knee Abnormality Detection</h3><p>Team entry in a medical imaging competition. Bronze medal, top 7.1%.</p></div>
       </button>
     </div>
     <div class="small-projects">
@@ -521,7 +520,7 @@ body.viewing main>:not(#pview){display:none}
 
 
 <template id="p-dowser">
-  <div class="pj-head"><span class="kicker">Cal Hacks 13.0 · UC Berkeley · October 2026</span>
+  <div class="pj-head"><span class="kicker">Cal Hacks 13.0 · UC Berkeley</span>
     <h3>Dowser Field Handheld</h3></div>
   <div class="dlg-img"><img src="assets/img/dowser-command-map.jpg" alt="Dowser command map"></div>
   <div class="dlg-body">
@@ -534,7 +533,7 @@ body.viewing main>:not(#pview){display:none}
 </template>
 
 <template id="p-sd">
-  <div class="pj-head"><span class="kicker">Senior Design · ENGIN 492 · 2025–2026</span>
+  <div class="pj-head"><span class="kicker">Senior Design · ENGIN 492</span>
     <h3>Two-Robot Target Search</h3></div>
   <div class="dlg-img"><img src="assets/img/robots.jpg?v=2" alt="Two TurtleBot4 robots on the tile map"></div>
   <div class="dlg-body">
@@ -583,7 +582,7 @@ body.viewing main>:not(#pview){display:none}
 </template>
 
 <template id="p-kaggle">
-  <div class="pj-head"><span class="kicker">Kaggle competition · October 2026</span>
+  <div class="pj-head"><span class="kicker">Kaggle competition</span>
     <h3>RSNA Knee Abnormality Detection</h3></div>
   <div class="dlg-img"><img src="assets/img/kaggle-cert.jpg" alt="Kaggle bronze medal certificate"></div>
   <div class="dlg-body">
