@@ -218,9 +218,7 @@ form input.bad,form textarea.bad{border-color:#b4443c}
 @keyframes swap{from{opacity:0;filter:blur(4px);transform:translateY(4px)}}
 .send-label.shimmer{background:linear-gradient(100deg,currentColor 35%,rgba(255,255,255,.95) 50%,currentColor 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 1.4s linear infinite}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:-150% 0}}
-.portrait{transition:transform .5s ease-out;will-change:transform}
-.portrait.tilting{transition:transform .08s linear}
-@media (prefers-reduced-motion:reduce){.shake,.pop .d,.send-label.swap,.send-label.shimmer{animation:none}.portrait{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.shake,.pop .d,.send-label.swap,.send-label.shimmer{animation:none}}
 .reveal{}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important}}
@@ -316,6 +314,33 @@ body.viewing main>:not(#pview){display:none}
 .about figure{min-height:0;aspect-ratio:1;align-self:stretch}
 .about figure img{object-position:20% 50%}
 @media (max-width:900px){.about{grid-template-columns:1fr}.about figure{aspect-ratio:4/3}}
+/* quiet effects, numbered so any one can be removed */
+@media (prefers-reduced-motion:no-preference){
+/* 1 sections fade up */
+.reveal{opacity:0;translate:0 18px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;translate:0 0}
+/* 3 project pages fade in */
+#pview-content.fx-in{animation:fx-fade .45s ease both}
+/* 4 enlarged media eases open */
+#lb[open]{animation:fx-zoom .35s cubic-bezier(.2,.7,.2,1)}
+#lb[open]::backdrop{animation:fx-fade .35s ease}
+}
+@keyframes fx-fade{from{opacity:0}}
+@keyframes fx-zoom{from{opacity:0;scale:.96}}
+/* 5 buttons fill from the left */
+.btn{box-shadow:inset 0 0 0 0 var(--ink);transition:box-shadow .5s ease,color .35s ease,border-color .35s ease}
+.btn:hover{background:transparent;color:var(--white);box-shadow:inset 320px 0 0 0 var(--ink)}
+.btn.solid:hover{background:var(--pop);border-color:var(--ink);color:var(--bg);box-shadow:inset 320px 0 0 0 var(--ink)}
+/* 6 top bar shadow after scrolling */
+header{transition:box-shadow .35s ease}
+header.scrolled{box-shadow:0 8px 24px rgba(11,46,46,.10)}
+/* 7 card title underline, picture stays still */
+.card:hover{transform:none;box-shadow:none}
+.card:hover .thumb img{transform:none}
+.card h3{width:fit-content;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s ease}
+.card:hover h3,.card:focus-visible h3{background-size:100% 1px}
+/* 8 theme blend */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 </style>
 </head>
 <body>
@@ -617,6 +642,8 @@ function route(){
   cur=i;
   box.replaceChildren(document.getElementById('p-'+cards[i].dataset.open).content.cloneNode(true));
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)box.querySelectorAll('video').forEach(v=>v.removeAttribute('autoplay'));
+  splitNums(box);
+  box.classList.remove('fx-in');void box.offsetWidth;box.classList.add('fx-in');
   jump(0);
 }
 cards.forEach(c=>c.addEventListener('click',()=>{from={hash:location.hash,y:scrollY};location.hash='project/'+c.dataset.open}));
@@ -688,22 +715,19 @@ function splitNums(root){root.querySelectorAll('.facts b,.num').forEach(el=>{
 });}
 splitNums(document);
 // Now line appears word by word, once
-// photo leans toward the mouse
-(()=>{const p=document.querySelector('.portrait');if(!p||!matchMedia('(hover:hover)').matches)return;
-  p.addEventListener('mousemove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    p.classList.add('tilting');p.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg)';});
-  p.addEventListener('mouseleave',()=>{p.classList.remove('tilting');p.style.transform='';});
-})();
 // light / dark toggle, remembered per visitor
 document.querySelector('.theme-toggle').addEventListener('click',()=>{
   const root=document.documentElement;
   const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme=dark?'light':'dark';
-  try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
+  const swap=()=>{root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}};
+  document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(swap):swap();
 });
 // fade-in on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.card,.shots,#contact .wrap').forEach(el=>el.classList.add('reveal'));
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const bar=document.querySelector('header'),shade=()=>bar.classList.toggle('scrolled',scrollY>8);
+addEventListener('scroll',shade,{passive:true});shade();
 route();
 </script>
 <!-- Cloudflare Web Analytics: paste the site token below to turn it on -->
