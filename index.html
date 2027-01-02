@@ -341,6 +341,12 @@ header.scrolled{box-shadow:0 8px 24px rgba(11,46,46,.10)}
 .card:hover h3,.card:focus-visible h3{background-size:100% 1px}
 /* 8 theme blend */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+#projects{padding-bottom:72px}#publication{padding:0 0 72px}
+.pub{display:grid;grid-template-columns:400px 1fr;gap:72px;align-items:center;max-width:1240px;margin:0 auto}
+.pub img{width:100%;display:block;border:1px solid var(--soft);background:#fff}
+.pub h2{font-size:clamp(36px,3.6vw,52px);margin-bottom:26px}.pub h3{font-size:clamp(24px,2.4vw,34px);margin-bottom:20px}
+.pub p{font-size:18px;margin-bottom:18px;max-width:640px}.pub .by{opacity:.7;margin-bottom:26px}
+@media (max-width:900px){.pub{grid-template-columns:1fr;gap:32px}.pub img{max-width:260px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -427,6 +433,21 @@ header.scrolled{box-shadow:0 8px 24px rgba(11,46,46,.10)}
       <img src="assets/img/lab-zybo.jpg" width="1400" height="1050" style="flex:1.333 1 0" alt="Zybo FPGA board with its LEDs lit" loading="lazy">
       <img src="assets/img/lab-esp32.jpg" width="1050" height="1400" style="flex:0.750 1 0" alt="ESP32 on a breadboard with a small screen reading Dowser Probe" loading="lazy">
       <img src="assets/img/lab-stm32.jpg" width="1050" height="1400" style="flex:0.750 1 0" alt="STM32 board wired to a stepper motor" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="publication">
+  <div class="wrap">
+    <div class="pub reveal">
+      <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7590363" target="_blank" rel="noopener"><img src="assets/img/paper-p1.png" alt="First page of the paper" loading="lazy"></a>
+      <div>
+        <h2>Publication</h2>
+        <h3>Retrieval over an Amended Law: Question Answering on the EU AI Act</h3>
+        <p>When the law changed, search over the old text still found the right article number, but never the new wording.</p>
+        <p class="by">With Aghasalim Mustafazada · SSRN preprint, October 2026</p>
+        <a class="btn go" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7590363" target="_blank" rel="noopener">Read the paper</a>
+      </div>
     </div>
   </div>
 </section>
